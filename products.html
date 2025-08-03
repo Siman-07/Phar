@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PharmaCare - Products</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { display: flex; align-items: center; background: #e3f2fd; padding: 10px 20px; }
+  .logo { width: 120px; }
+  nav ul { list-style:none; display:flex; margin-left:auto; gap:20px; padding:0; }
+  nav a { text-decoration:none; color:#0077cc; font-weight:bold; }
+  nav a.active { color:#ff6600; }
+  .products { padding: 20px; }
+  .product-list { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .product { border: 1px solid #ccc; border-radius: 5px; padding: 10px; width: 220px; text-align: center; }
+  .product img { width: 100%; height: 140px; object-fit: cover; }
+  .product h3 { margin: 10px 0 5px; }
+  .product p { margin: 0 0 10px; font-weight: bold; }
+  .add-to-cart { background:#0077cc; color:#fff; border:none; padding:10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  footer { text-align:center; padding:20px; background:#0077cc; color:#fff; margin-top:30px; }
+</style>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartCount() {
+    document.querySelectorAll("#cart-count").forEach(el => el.textContent = cart.length);
+  }
+
+  function addToCart(name, price) {
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart!");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateCartCount();
+
+    document.querySelectorAll(".add-to-cart").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const product = btn.closest(".product");
+        const name = product.getAttribute("data-name");
+        const price = parseInt(product.getAttribute("data-price"));
+        addToCart(name, price);
+      });
+    });
+  });
+</script>
+</head>
+<body>
+<header>
+  <img class="logo" alt="PharmaCare Logo" src="https://png.pngtree.com/template/20190512/ourmid/pngtree-medical-cross-and-health-pharmacy-logo-vector-template-image_148831.jpg" />
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="products">
+  <h2>Our Medicines</h2>
+  <div class="product-list">
+    <div class="product" data-name="Paracetamol" data-price="50">
+      <img alt="Paracetamol" src="https://5.imimg.com/data5/SELLER/Default/2022/12/UL/EX/HB/2061226/paracetamol-650-tablet.jpg" />
+      <h3>Paracetamol</h3>
+      <p>₹50</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Vitamin C Tablets" data-price="100">
+      <img alt="Vitamin C Tablets" src="https://cdn.shopaccino.com/digichemist/products/limcee-chewable-tablet-orange-875661_l.jpg?v=579" />
+      <h3>Vitamin C Tablets</h3>
+      <p>₹100</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Cough Syrup" data-price="120">
+      <img alt="Cough Syrup" src="https://vediherbals.com/cdn/shop/files/Buy-Ayurcalm-Ayurvedic-Cough-Syrup-Relief-For-Throat.jpg?v=1718609901" />
+      <h3>Cough Syrup</h3>
+      <p>₹120</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> PharmaCare. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

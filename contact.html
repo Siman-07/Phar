@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PharmaCare - Contact Us</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { display: flex; align-items: center; background: #e3f2fd; padding: 10px 20px; }
+  .logo { width: 120px; }
+  nav ul { list-style:none; display:flex; margin-left:auto; gap:20px; padding:0; }
+  nav a { text-decoration:none; color:#0077cc; font-weight:bold; }
+  nav a.active { color:#ff6600; }
+  .contact-page { max-width: 600px; margin: 30px auto; padding: 20px; }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+  button { background:#0077cc; color:#fff; padding: 12px; border:none; border-radius: 5px; font-weight: bold; cursor:pointer; }
+  .map { margin-top: 20px; }
+  footer { text-align:center; padding:20px; background:#0077cc; color:#fff; margin-top:30px; }
+</style>
+<script>
+  function submitContact(e) {
+    e.preventDefault();
+    alert("Thank you for reaching out! We will get back to you soon.");
+    e.target.reset();
+  }
+</script>
+</head>
+<body>
+<header>
+  <img class="logo" alt="PharmaCare Logo" src="https://png.pngtree.com/template/20190512/ourmid/pngtree-medical-cross-and-health-pharmacy-logo-vector-template-image_148831.jpg" />
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contact-page">
+  <h2>Contact Us</h2>
+  <form onsubmit="submitContact(event)">
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <input type="tel" placeholder="Phone Number" />
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  
+  <div class="map">
+    <iframe
+      width="100%"
+      height="250"
+      frameborder="0"
+      style="border:0"
+      src="https://www.google.com/maps/embed/v1/place?q=pharmacy+near+me&key=YOUR_GOOGLE_MAPS_API_KEY"
+      allowfullscreen
+    ></iframe>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> PharmaCare. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

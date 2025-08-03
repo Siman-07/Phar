@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PharmaCare - About Us</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { display: flex; align-items: center; background: #e3f2fd; padding: 10px 20px; }
+  .logo { width: 120px; }
+  nav ul { list-style:none; display:flex; margin-left:auto; gap:20px; padding:0; }
+  nav a { text-decoration:none; color:#0077cc; font-weight:bold; }
+  nav a.active { color:#ff6600; }
+  .about-page { padding: 30px; max-width: 700px; margin: auto; }
+  h2 { margin-bottom: 10px; }
+  ul { list-style: disc inside; }
+  footer { text-align:center; padding:20px; background:#0077cc; color:#fff; margin-top:30px; }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" alt="PharmaCare Logo" src="https://png.pngtree.com/template/20190512/ourmid/pngtree-medical-cross-and-health-pharmacy-logo-vector-template-image_148831.jpg" />
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="about-page">
+  <h2>About PharmaCare</h2>
+  <p>PharmaCare is a trusted online pharmacy dedicated to delivering genuine medicines and health products directly to your doorstep. We aim to make healthcare simple, affordable, and accessible to everyone.</p>
+
+  <h3>Why Choose Us?</h3>
+  <ul>
+    <li>100% genuine medicines and products</li>
+    <li>Fast and reliable delivery</li>
+    <li>Expert customer support</li>
+    <li>Easy and secure online ordering</li>
+  </ul>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> PharmaCare. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PharmaCare - Cart</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { display: flex; align-items: center; background: #e3f2fd; padding: 10px 20px; }
+  .logo { width: 120px; }
+  nav ul { list-style:none; display:flex; margin-left:auto; gap:20px; padding:0; }
+  nav a { text-decoration:none; color:#0077cc; font-weight:bold; }
+  nav a.active { color:#ff6600; }
+  .cart { padding: 20px; }
+  #cart-items p { border-bottom: 1px solid #ccc; padding: 10px 0; display:flex; justify-content: space-between; align-items: center; }
+  #cart-items button { background: #ff6600; color: white; border:none; padding: 5px 10px; cursor:pointer; border-radius: 3px; }
+  #total-price { font-weight: bold; font-size: 1.2em; margin-top: 10px; }
+  .btn { display: inline-block; margin-top: 20px; background:#0077cc; color:#fff; padding: 12px 24px; border-radius: 5px; text-decoration:none; font-weight: bold; }
+  footer { text-align:center; padding:20px; background:#0077cc; color:#fff; margin-top:30px; }
+</style>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartCount() {
+    document.querySelectorAll("#cart-count").forEach(el => el.textContent = cart.length);
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cart-items");
+    if(cart.length === 0) {
+      container.innerHTML = "<p>Your cart is empty</p>";
+      document.getElementById("total-price").textContent = "";
+      document.getElementById("checkout-link").style.display = "none";
+      return;
+    }
+    document.getElementById("checkout-link").style.display = "inline-block";
+    let total = 0;
+    container.innerHTML = "";
+    cart.forEach((item, index) => {
+      total += item.price;
+      const p = document.createElement("p");
+      p.innerHTML = `${item.name} - ₹${item.price} <button onclick="removeItem(${index})">Remove</button>`;
+      container.appendChild(p);
+    });
+    document.getElementById("total-price").textContent = `Total: ₹${total}`;
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateCartCount();
+    renderCart();
+  });
+</script>
+</head>
+<body>
+<header>
+  <img class="logo" alt="PharmaCare Logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACgCAMAAAC78ZydAAAAMFBMVEUAAAD///////////////////////////////////////////////////////////////////8uHmq5AAAADHRSTlMAIAwjQDwDL9jEAiMw0fTCgAAAL+SURBVHja7dVRDoIwFIXhoZz//xYHmjXaC5QVEkbG/x0tdkq5KIHHmt+QMiZOnTKlC8Y30rRrS+/4FR/hMlFJzx+qvCNz5/tF/nqDuqAwK4P8H3IKDQAJGQ/1aAIpxrE2+2IAmCL9bg5CvXRCkB9hLk1krFCkAtx6UMOwKeF2DlQPrwmRRzN7CFC/jijB95ImiPPAozjJLYvAhfk85iGY/6Csh6EIVRQ3pYGYgiA1IQQJcGBpFCEbAcGBpFCEbAcGBpFCEbAcGBpFCEbAcGBpFCEbAcGBpFCEbAeGgu+Jc69VpC77dTi0AxW9Hc8BdQk6N4T9DlaY1v6URo+kIYV0x1I8FR+kIYV0x1I8FR+kIYV0x1I8FR+kIYV0x1I8FR+kIYV0x1I8FR+kIYV0x1I8FR+kIYV8vxRnhY5prIsMAAAAASUVORK5CYII=" />
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html" class="active">Cart 🛒 <span id="cart-count">0</span></a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <div id="total-price"></div>
+  <a href="checkout.html" id="checkout-link" class="btn" style="display:none;">Proceed to Checkout</a>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> PharmaCare. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
